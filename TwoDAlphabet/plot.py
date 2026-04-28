@@ -327,7 +327,7 @@ class Plotter(object):
                     post.SetTitle('          Postfit,'+process)	# spaces are for legend aesthetics
 
                     pre = self.Get('%s_%s_prefit_%s'%(process,region,projn))
-		    pre.SetLineColor(ROOT.kRed)
+                    pre.SetLineColor(ROOT.kRed)
                     pre.SetTitle('Prefit, '+process)
 
                     slice_edges = (
@@ -348,9 +348,9 @@ class Plotter(object):
                     
                     pads = pads.append({'pad':out_pad_name+'.png','process':process,'region':region,'proj':projn}, ignore_index=True)
 
-	    for process, padgroup in pads.groupby('process'):
-		these_pads = padgroup.sort_values(by=['region','proj']).pad.to_list()
-		make_can('{d}/{p}_{proj}'.format(d=self.dir, p=process,proj=proj), these_pads)
+            for process, padgroup in pads.groupby('process'):
+                these_pads = padgroup.sort_values(by=['region','proj']).pad.to_list()
+                make_can('{d}/{p}_{proj}'.format(d=self.dir, p=process,proj=proj), these_pads)
 
 
     def plot_transfer_funcs(self):
@@ -565,7 +565,7 @@ def make_pad_1D(outname, data, bkgs=[], signals=[], title='', subtitle='',
         data.SetMarkerColorAlpha(ROOT.kBlack,0 if dataOff else 1)
         data.SetMarkerStyle(8)
     if 'hist' in datastyle.lower():
-	data.SetFillColorAlpha(0,0)
+        data.SetFillColorAlpha(0,0)
 
     data.SetTitleOffset(1.15,"xy")
     data.GetYaxis().SetTitleOffset(1.04)
@@ -613,10 +613,10 @@ def make_pad_1D(outname, data, bkgs=[], signals=[], title='', subtitle='',
         legend = ROOT.TLegend(0.65,legend_bottomY,0.90,0.88)
         legend.SetBorderSize(0)
         if not dataOff:
-	    if preVsPost:
-		legend.AddEntry(data,'Postfit',datastyle)
-	    else:
-		legend.AddEntry(data,'Data',datastyle)
+            if preVsPost:
+                legend.AddEntry(data,'Postfit',datastyle)
+            else:
+                legend.AddEntry(data,'Data',datastyle)
 
         totalBkg.SetMarkerStyle(0)
         totalBkg_err = totalBkg.Clone()
@@ -625,12 +625,12 @@ def make_pad_1D(outname, data, bkgs=[], signals=[], title='', subtitle='',
         totalBkg_err.SetLineWidth(0)
         totalBkg_err.SetFillColor(ROOT.kBlack)
         totalBkg_err.SetFillStyle(3354)
-	if preVsPost:
-	    # Determine whether we're plotting uncertainty on Prefit or Postfit distribution (plot_pre_vs_post() uses prefit unc)
-	    isPrefit = 1 if 'Prefit' in totalBkg.GetTitle() else 0
-	    legend.AddEntry(totalBkg_err,'Total {} unc.'.format('prefit' if isPrefit else 'postfit'), 'F')
-	else:
-	    legend.AddEntry(totalBkg_err,'Total bkg unc.','F')
+        if preVsPost:
+            # Determine whether we're plotting uncertainty on Prefit or Postfit distribution (plot_pre_vs_post() uses prefit unc)
+            isPrefit = 1 if 'Prefit' in totalBkg.GetTitle() else 0
+            legend.AddEntry(totalBkg_err,'Total {} unc.'.format('prefit' if isPrefit else 'postfit'), 'F')
+        else:
+            legend.AddEntry(totalBkg_err,'Total bkg unc.','F')
 
         sigs_to_plot = signals
         # Can add together for total signal
@@ -967,7 +967,7 @@ def plot_correlation_matrix(varsToIgnore, threshold=0, corrText=False):
             corrMtrx.GetYaxis().SetLabelSize(0.01)
             corrMtrx.Draw('colz text' if corrText else 'colz')
             corrMtrxCan.Print('plots_fit_%s/correlation_matrix.png'%fittag,'png')
-	    corrMtrxCan.Print('plots_fit_%s/correlation_matrix.pdf'%fittag,'pdf')
+            corrMtrxCan.Print('plots_fit_%s/correlation_matrix.pdf'%fittag,'pdf')
 
             with open('plots_fit_%s/correlation_matrix.txt'%fittag,'w') as corrTxtFile:
                 corrTxtFile.write(corrTxt)
@@ -1054,7 +1054,7 @@ def plot_gof(tag, subtag, seed=123456, condor=False):
         cout.Print('gof_plot.pdf','pdf')
         cout.Print('gof_plot.png','png')
 
-	if condor:
+        if condor:
             execute_cmd('rm -r '+tmpdir)
 
 def plot_signalInjection(tag, subtag, injectedAmount, seed=123456, stats=True, condor=False):
@@ -1075,9 +1075,9 @@ def plot_signalInjection(tag, subtag, injectedAmount, seed=123456, stats=True, c
 
         ROOT.gROOT.SetBatch(True)
         if stats:
-	    ROOT.gStyle.SetOptStat(True)
-	else:
-	    ROOT.gStyle.SetOptStat(False)
+            ROOT.gStyle.SetOptStat(True)
+        else:
+            ROOT.gStyle.SetOptStat(False)
         # Final plotting
         result_can = ROOT.TCanvas('sigpull_can','sigpull_can',800,700)
 
@@ -1100,5 +1100,5 @@ def plot_signalInjection(tag, subtag, injectedAmount, seed=123456, stats=True, c
         hsignstrength.Draw('pe')
         result_can.Print('signalInjection_r%s.png'%(str(injectedAmount).replace('.','p')),'png')
 
-	if condor:
+        if condor:
             execute_cmd('rm -r '+tmpdir)
