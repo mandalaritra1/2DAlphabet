@@ -1,6 +1,9 @@
-import subprocess, json, ROOT, os, copy, time, glob
+import subprocess, json, ROOT, os, copy, time, glob, sys
 from collections import defaultdict
 from contextlib import contextmanager
+
+if sys.version_info[0] >= 3:
+    unicode = str
 
 # Function stolen from https://stackoverflow.com/questions/9590382/forcing-python-json-module-to-work-with-ascii
 def open_json(f):
@@ -33,14 +36,14 @@ def ascii_encode_dict(data):
     '''
     def _ascii_encode(x):
         if isinstance(x, unicode):
-            return x.encode('ascii')
+            return x.encode('ascii') if sys.version_info[0] < 3 else x
         elif isinstance(x, dict):
             return ascii_encode_dict(x)
         elif isinstance(x, list):
             out = []
             for s in x:
                 if isinstance(s, unicode):
-                    out.append(s.encode('ascii'))
+                    out.append(s.encode('ascii') if sys.version_info[0] < 3 else s)
                 else:
                     out.append(s)
             return out
@@ -279,7 +282,7 @@ def _combineTool_impacts_fix(fileNameExpected):
     potential_files_to_rename = glob.glob(seed_version)
 
     # Only run if there are seeded files to rename
-    if potential_files_to_rename > 0:
+    if len(potential_files_to_rename) > 0:
         all_seeds = list(set([f.split('.')[-2] for f in potential_files_to_rename]))
         if len(all_seeds) > 1:
             raise RuntimeError('More than one seed found when trying to move files for combineTool (%s). Clean up the area and try again.'%all_seeds)
