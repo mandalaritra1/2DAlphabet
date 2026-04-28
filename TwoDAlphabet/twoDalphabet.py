@@ -322,10 +322,10 @@ class TwoDAlphabet:
             # execute_cmd(systematic_analyzer_cmd)    
 
     def StdPlots(self, subtag, ledger=None, prefit=False):
-	'''
-	Args:
-	    prefit (bool): If True, plots the prefit distributions instead of postfit. Defaults to False.
-	'''
+        '''
+        Args:
+            prefit (bool): If True, plots the prefit distributions instead of postfit. Defaults to False.
+        '''
         run_dir = self.tag+'/'+subtag
         with cd(run_dir):
             if ledger == None:
@@ -475,8 +475,8 @@ class TwoDAlphabet:
                     ) for _ in range(njobs)
                 ]
 
-		if not makeEnv:
-		    print('\nWARNING: running toys on condor but not making CMSSW env tarball. If you want/need to make a tarball of your current CMSSW environment, run GoodnessOfFit() with makeEnv=True')
+                if not makeEnv:
+                    print('\nWARNING: running toys on condor but not making CMSSW env tarball. If you want/need to make a tarball of your current CMSSW environment, run GoodnessOfFit() with makeEnv=True')
 
                 condor = CondorRunner(
                     name = self.tag+'_'+subtag+'_gof_toys',
@@ -507,7 +507,7 @@ class TwoDAlphabet:
                 '--rMin %s'%rMin, '--rMax %s'%rMax,
                 '-n _sigInj_r%s_{seed}'%rinj,
                 '-v %s'%verbosity, '--expectSignal={}'.format(injectAmount),
-		extra
+                extra
             ]
 
             fit_cmd = ' '.join(fit_cmd)
@@ -529,8 +529,8 @@ class TwoDAlphabet:
                     ) for _ in range(njobs)
                 ]
 
-		if not makeEnv:
-		    print('\nWARNING: running toys on condor but not making CMSSW env tarball. If you want/need to make a tarball of your current CMSSW environment, run SignalInjection() with makeEnv=True')
+                if not makeEnv:
+                    print('\nWARNING: running toys on condor but not making CMSSW env tarball. If you want/need to make a tarball of your current CMSSW environment, run SignalInjection() with makeEnv=True')
 
                 condor = CondorRunner(
                     name = self.tag+'_'+subtag+'_sigInj_r'+rinj,
@@ -555,15 +555,15 @@ class TwoDAlphabet:
             limit_cmd = _runLimit(blindData, verbosity, setParams, card_or_w, condor) # runs on this line if location == 'local'
             
             if condor:
-		if not makeEnv:
-		    print('\nWARNING: running toys on condor but not making CMSSW env tarball. If you want/need to make a tarball of your current CMSSW environment, run Limit() with makeEnv=True')
+                if not makeEnv:
+                    print('\nWARNING: running toys on condor but not making CMSSW env tarball. If you want/need to make a tarball of your current CMSSW environment, run Limit() with makeEnv=True')
                 condor = CondorRunner(
                     name=self.tag+'_'+subtag+'_limit',
                     primaryCmds=[limit_cmd],
                     toPkg=self.tag+'/',
                     toGrab=run_dir+'/higgsCombineTest.AsymptoticLimits.mH120.root',
                     eosRootfileTarball=eosRootfiles,
-		    remakeEnv=makeEnv
+                    remakeEnv=makeEnv
                 )
                 condor.submit()
                 
@@ -881,7 +881,7 @@ def _runMLfit(cardOrW, blinding, verbosity, rMin, rMax, setParams, usePreviousFi
     Hesse (error/correlation estimation) will be run only if the strategy is 1 or 2
     '''
     if defMinStrat not in [0, 1, 2]:
-	raise RuntimeError("Invalid cminDefaultMinimizerStrategy passed ({}) - please ensure that defMinStrat = 0, 1, or 2".format(defMinStrat))
+        raise RuntimeError("Invalid cminDefaultMinimizerStrategy passed ({}) - please ensure that defMinStrat = 0, 1, or 2".format(defMinStrat))
     if usePreviousFit: param_options = ''
     else:              param_options = '--text2workspace "--channel-masks" '
     params_to_set = ','.join(['mask_%s_SIG=1'%r for r in blinding]+['%s=%s'%(p,v) for p,v in setParams.items()]+['r=1'])
