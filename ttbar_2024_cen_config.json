@@ -1,0 +1,69 @@
+{
+  "NAME": "ttbar2024_cen",
+  "PROCESSES": {
+    "data_obs": {
+      "SYSTEMATICS": [],
+      "SCALE": 1.0,
+      "COLOR": 1,
+      "TYPE": "DATA",
+      "TITLE": "Data",
+      "LOC": "path/DATAFILE:HIST"
+    },
+    "TTbar": {
+      "SYSTEMATICS": [],
+      "SCALE": 1.0,
+      "COLOR": 2,
+      "TYPE": "BKG",
+      "TITLE": "SM t#bar{t}",
+      "LOC": "path/TTBARFILE:HIST",
+      "COMBINE_IDX": 1
+    }
+  },
+  "REGIONS": {
+    "Fail": {
+      "PROCESSES": [
+        "TTbar"
+      ],
+      "BINNING": "default"
+    },
+    "Pass": {
+      "PROCESSES": [
+        "TTbar"
+      ],
+      "BINNING": "default"
+    }
+  },
+  "GLOBAL": {
+    "DATAFILE": "data_2024.root",
+    "TTBARFILE": "TTbar_2024.root",
+    "HIST": "MttvsMtCen2024$region",
+    "path": "/uscms_data/d1/amandal2/2dalphabet/CMSSW_11_3_4/src/2DAlphabet/rootfiles/"
+  },
+  "BINNING": {
+    "default": {
+      "X": {
+        "NAME": "mt",
+        "TITLE": "m_{t}^{candidate} [GeV]",
+        "MIN": 0,
+        "MAX": 500,
+        "NBINS": 100,
+        "SIGSTART": 105,
+        "SIGEND": 210
+      },
+      "Y": {
+        "NAME": "mtt",
+        "TITLE": "m_{t#bar{t}} [GeV]",
+        "MIN": 800,
+        "MAX": 10000,
+        "NBINS": 92
+      }
+    }
+  },
+  "SYSTEMATICS": {},
+  "OPTIONS": {
+    "plotPrefitSigInFitB": false,
+    "plotUncerts": false,
+    "plotTitles": false,
+    "year": 2024
+  }
+}
