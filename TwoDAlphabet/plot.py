@@ -183,12 +183,28 @@ class Plotter(object):
 
                     #full = stitch_hists_in_x(out2d_name, binning, [low,sig,high], blinded=blinding if process == 'data_obs' else [])
                     subregion_hists = []
-                    for subregion in binning.xbinByCat:
+                    stitch_blinding = list(blinding)
+                    for i, subregion in enumerate(binning.xbinByCat):
                         subregion_name = loc_base.format(r=region, c=subregion, t=time, p=process)
                         subregion_hist = shapes_file.Get(subregion_name)
-                        if subregion_hist == None: raise IOError('Could not find histogram %s in postfitshapes_%s.root'%(subregion_name, self.fittag))
+                        if subregion_hist == None:
+                            # Combine doesn't write data_obs for subregions masked
+                            # via blindedFit. Substitute a zeroed clone of TotalBkg
+                            # so stitch_hists_in_x can read the X binning, and force
+                            # this index into the blinded list so the placeholder
+                            # contributes nothing to the stitched output.
+                            if process == 'data_obs' and region in self.twoD.options.blindedFit:
+                                stand_in = shapes_file.Get(loc_base.format(r=region, c=subregion, t=time, p='TotalBkg'))
+                                if stand_in == None:
+                                    raise IOError('Cannot find %s nor a TotalBkg stand-in in postfitshapes_%s.root'%(subregion_name, self.fittag))
+                                subregion_hist = stand_in.Clone(subregion_name.replace('/', '_'))
+                                subregion_hist.Reset()
+                                if i not in stitch_blinding:
+                                    stitch_blinding.append(i)
+                            else:
+                                raise IOError('Could not find histogram %s in postfitshapes_%s.root'%(subregion_name, self.fittag))
                         subregion_hists.append(subregion_hist)
-                    full = stitch_hists_in_x(out2d_name, binning, subregion_hists, blinded=blinding if process == 'data_obs' else [])
+                    full = stitch_hists_in_x(out2d_name, binning, subregion_hists, blinded=stitch_blinding if process == 'data_obs' else [])
 
                     full.SetMinimum(0)
                     full.SetTitle('%s, %s, %s'%(proc_title,region,time))
